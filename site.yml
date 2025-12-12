@@ -1,0 +1,22 @@
+---
+- hosts: all
+  become: yes
+  roles:
+    - docker
+
+- hosts: manager
+  become: yes
+  roles:
+    - harbor_login
+    - swarm
+
+- hosts: workers
+  become: yes
+  roles:
+    - harbor_login
+    - swarm
+
+- hosts: db
+  become: yes
+  roles:
+    - db
