@@ -1,0 +1,28 @@
+services:
+  web:
+    image: 192.168.56.11/pecheimg1/peche_app:latest
+    networks:
+      - peche_net
+      - traefik_net
+    deploy:
+      replicas: 2
+      labels:
+        - "traefik.enable=true"
+
+        # Router HTTP
+        - "traefik.http.routers.peche.rule=Host(`app.local`)"
+        - "traefik.http.routers.peche.entrypoints=web"
+
+        # Router HTTPS
+        - "traefik.http.routers.peche-secure.rule=Host(`app.local`)"
+        - "traefik.http.routers.peche-secure.entrypoints=websecure"
+        - "traefik.http.routers.peche-secure.tls=true"
+
+        # Service
+        - "traefik.http.services.peche.loadbalancer.server.port=80"
+
+    environment:
+      - DB_HOST=192.168.56.14
+      - DB_NAME=peche
+      - DB_USER=peche_user
+      - DB_PASSWORD=peche_pwd

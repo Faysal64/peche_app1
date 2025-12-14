@@ -1,0 +1,5 @@
+harbor_url: 192.168.56.11/pecheimg1
+harbor_user: admin
+harbor_password: Harbor12345
+
+image_tag: latest

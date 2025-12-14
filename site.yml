@@ -4,6 +4,11 @@
   roles:
     - docker
 
+- hosts: all
+  become: yes
+  roles:
+    - docker_daemon
+
 - hosts: manager
   become: yes
   roles:

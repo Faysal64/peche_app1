@@ -2,7 +2,7 @@
 
 # ====== CONFIG ======
 REGISTRY="192.168.56.11"
-PROJECT="pecheimg"
+PROJECT="pecheimg1"
 IMAGE="peche_app"
 HARBOR_USER="admin"
 HARBOR_PASS="Harbor12345"

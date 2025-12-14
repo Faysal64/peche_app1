@@ -6,7 +6,7 @@
 # Pull the latest image on ALL nodes
 # ----------------------------------------
 - name: Pull peche_app image
-  shell: docker pull {{ harbor_url }}/pecheimg/peche_app:{{ image_tag }}
+  shell: docker pull {{ harbor_url }}/pecheimg1/peche_app:{{ image_tag }}
 
 # ----------------------------------------
 # Deploy the application stack (MANAGER ONLY)

@@ -1,0 +1,7 @@
+---
+# handlers file for roles/docker_daemon
+- name: Restart Docker
+  become: yes
+  service:
+    name: docker
+    state: restarted

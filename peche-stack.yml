@@ -2,14 +2,13 @@ version: "3.9"
 
 services:
   web:
-    image: 192.168.56.11/pecheimg/peche_app:main-20251211-1557-a167bb1
-    ports:
-      - "8083:80"
+    image: 192.168.56.11/pecheimg1/peche_app:latest
     environment:
       - DB_HOST=192.168.56.14
       - DB_NAME=peche
       - DB_USER=peche_user
       - DB_PASSWORD=peche_pwd
+
     deploy:
       replicas: 2
       placement:
@@ -17,8 +16,19 @@ services:
           - node.role == worker
       restart_policy:
         condition: on-failure
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.peche.rule=Host(`app.local`)"
+        - "traefik.http.routers.peche.entrypoints=web"
+        - "traefik.http.services.peche.loadbalancer.server.port=80"
+
     networks:
       - peche_net
+      - traefik_net
 
 networks:
   peche_net:
+    driver: overlay
+
+  traefik_net:
+    external: true
